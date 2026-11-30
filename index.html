@@ -5,65 +5,132 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090910">
+<meta name="description" content="VENOM AI - Your Personal AI Assistant">
+<link rel="manifest" href="./manifest.json">
 <title>VENOM AI</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090910;color:white;font-family:Arial,sans-serif}
-header{height:70px;padding:15px 20px;border-bottom:1px solid #292336;display:flex;align-items:center;justify-content:space-between}
+body{
+ margin:0;background:#090910;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:70px;padding:15px 20px;
+ border-bottom:1px solid #292336;
+ display:flex;align-items:center;
+ justify-content:space-between;
+}
 .logo{font-size:25px;font-weight:900;color:#a875ff}
 .logo span{color:white}
 button{cursor:pointer;border:0;color:white}
-.menu{background:#21182f;padding:12px;border-radius:12px}
-main{max-width:850px;margin:auto;padding:20px;height:calc(100dvh - 145px);display:flex;flex-direction:column}
+.menu{
+ background:#21182f;padding:12px;
+ border-radius:12px;
+}
+main{
+ max-width:850px;margin:auto;padding:20px;
+ height:calc(100dvh - 145px);
+ display:flex;flex-direction:column;
+}
 .welcome{text-align:center;margin:auto}
-.welcome h1{font-size:35px;color:#a875ff}
+.welcome h1{font-size:32px;color:#a875ff}
 .welcome p{color:#aaa}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
-.card{background:#15131d;border:1px solid #30263e;padding:17px;border-radius:14px;text-align:right}
+.cards{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:25px;
+}
+.card{
+ background:#15131d;border:1px solid #30263e;
+ padding:17px;border-radius:14px;
+ text-align:right;
+}
 .card b{color:#b58aff}
-#messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:10px 0}
-.msg{padding:14px 16px;border-radius:16px;max-width:88%;line-height:1.7;white-space:pre-wrap}
+#messages{
+ flex:1;overflow-y:auto;
+ display:flex;flex-direction:column;
+ gap:14px;padding:10px 0;
+}
+.msg{
+ padding:14px 16px;border-radius:16px;
+ max-width:88%;line-height:1.7;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
 .user{background:#39245b;align-self:flex-start}
-.bot{background:#191720;align-self:flex-end;border:1px solid #342944}
-.inputbox{display:flex;gap:8px;background:#17141e;padding:10px;border:1px solid #49345f;border-radius:17px}
-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:16px}
-.send{background:#8b5cf6;padding:13px 18px;border-radius:12px;font-weight:bold}
+.bot{
+ background:#191720;align-self:flex-end;
+ border:1px solid #342944;
+}
+.inputbox{
+ display:flex;gap:8px;background:#17141e;
+ padding:10px;border:1px solid #49345f;
+ border-radius:17px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;font-size:16px;
+}
+.send{
+ background:#8b5cf6;padding:13px 18px;
+ border-radius:12px;font-weight:bold;
+}
 .tools{display:flex;gap:10px;margin-top:10px}
-.tools button{background:#211b2b;padding:10px 14px;border-radius:10px}
+.tools button{
+ background:#211b2b;padding:10px 14px;
+ border-radius:10px;
+}
 footer{text-align:center;color:#777;font-size:11px;padding:10px}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">VENOM <span>AI</span></div>
  <button class="menu" onclick="newChat()">＋ محادثة جديدة</button>
 </header>
 
 <main>
- <section class="welcome" id="welcome">
-  <h1>مرحباً بك في VENOM AI</h1>
-  <p>ذكاء اصطناعي بواجهة جديدة وإمكانيات محلية</p>
-  <div class="cards">
-   <div class="card" onclick="suggest('اشرح لي الذكاء الاصطناعي')">🧠<br><b>اسأل الذكاء الاصطناعي</b></div>
-   <div class="card" onclick="suggest('ساعدني في كتابة كود')">💻<br><b>مساعد البرمجة</b></div>
-   <div class="card" onclick="suggest('ساعدني في المذاكرة')">📚<br><b>المذاكرة</b></div>
-   <div class="card" onclick="suggest('اقترح لي أفكاراً جديدة')">✨<br><b>الأفكار والإبداع</b></div>
+
+<section class="welcome" id="welcome">
+ <h1>مرحباً بك في VENOM AI</h1>
+ <p>مساعدك الذكي في عالم واحد</p>
+
+ <div class="cards">
+  <div class="card" onclick="suggest('اشرح لي الذكاء الاصطناعي')">
+   🧠<br><b>الذكاء الاصطناعي</b>
   </div>
- </section>
-
- <section id="messages"></section>
-
- <div class="inputbox">
-  <input id="prompt" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter')send()">
-  <button class="send" onclick="send()">إرسال</button>
+  <div class="card" onclick="suggest('ساعدني في كتابة كود')">
+   💻<br><b>مساعد البرمجة</b>
+  </div>
+  <div class="card" onclick="suggest('ساعدني في المذاكرة')">
+   📚<br><b>المذاكرة</b>
+  </div>
+  <div class="card" onclick="suggest('اقترح لي أفكاراً جديدة')">
+   ✨<br><b>الأفكار والإبداع</b>
+  </div>
  </div>
- <div class="tools">
-  <button onclick="startVoice()">🎙️ صوت</button>
-  <button onclick="document.getElementById('image').click()">🖼️ صورة</button>
-  <input type="file" id="image" accept="image/*" hidden onchange="imageSelected(this)">
- </div>
+</section>
+
+<section id="messages"></section>
+
+<div class="inputbox">
+ <input id="prompt"
+ placeholder="اكتب رسالتك هنا..."
+ onkeydown="if(event.key==='Enter')send()">
+ <button class="send" onclick="send()">إرسال</button>
+</div>
+
+<div class="tools">
+ <button onclick="startVoice()">🎙️ صوت</button>
+ <button onclick="document.getElementById('image').click()">🖼️ صورة</button>
+ <input type="file" id="image" accept="image/*"
+ hidden onchange="imageSelected(this)">
+</div>
+
 </main>
-<footer>VENOM AI · Local Edition · No paid API key</footer>
+
+<footer>VENOM AI · Local Edition</footer>
 
 <script>
 const messages=document.getElementById('messages');
@@ -81,11 +148,17 @@ function addMessage(text,type){
 function send(){
  const text=input.value.trim();
  if(!text)return;
+
  welcome.style.display='none';
  addMessage(text,'user');
  input.value='';
+
  const reply=localReply(text);
- setTimeout(()=>addMessage(reply,'bot'),400);
+
+ setTimeout(()=>{
+  addMessage(reply,'bot');
+  saveChat();
+ },400);
 }
 
 function suggest(text){
@@ -95,17 +168,23 @@ function suggest(text){
 
 function localReply(text){
  const t=text.toLowerCase();
+
  if(t.includes('مرحبا')||t.includes('السلام'))
- return 'أهلاً بك! أنا VENOM AI. كيف أقدر أساعدك؟';
+  return 'أهلاً بك! أنا VENOM AI. كيف أقدر أساعدك؟';
+
  if(t.includes('اسمك'))
- return 'أنا VENOM AI، مساعدك الذكي.';
+  return 'أنا VENOM AI، مساعدك الذكي.';
+
  if(t.includes('برمجة')||t.includes('كود'))
- return 'أقدر أساعدك في البرمجة. اكتب المشكلة أو الكود اللي عايز تشتغل عليه.';
+  return 'أقدر أساعدك في البرمجة. اكتب المشكلة اللي عندك.';
+
  if(t.includes('مذاكرة'))
- return 'أقدر أساعدك في شرح الدروس وتنظيم المذاكرة.';
+  return 'أقدر أساعدك في شرح الدروس وتنظيم المذاكرة.';
+
  if(t.includes('الذكاء الاصطناعي'))
- return 'الذكاء الاصطناعي هو تقنية بتخلي البرامج تنفذ مهام تحتاج عادةً إلى قدرات ذهنية بشرية.';
- return 'أنا حالياً في وضع الواجهة التجريبية. محرك الذكاء الاصطناعي المحلي الحقيقي لسه محتاج دمج وتشغيل.';
+  return 'الذكاء الاصطناعي هو تقنية تساعد البرامج على تنفيذ مهام تحتاج عادةً إلى قدرات ذهنية بشرية.';
+
+ return 'أنا حالياً في الوضع التجريبي. محرك الذكاء الاصطناعي المحلي الحقيقي لم يتم ربطه بعد.';
 }
 
 function newChat(){
@@ -114,23 +193,59 @@ function newChat(){
  input.value='';
 }
 
+function saveChat(){
+ try{
+  localStorage.setItem('venom_last_chat',messages.innerHTML);
+ }catch(e){}
+}
+
+function loadChat(){
+ try{
+  const saved=localStorage.getItem('venom_last_chat');
+  if(saved){
+   messages.innerHTML=saved;
+   welcome.style.display='none';
+  }
+ }catch(e){}
+}
+
 function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert('التعرف على الصوت غير مدعوم في المتصفح ده');return;}
+ const SR=window.SpeechRecognition||
+          window.webkitSpeechRecognition;
+
+ if(!SR){
+  alert('التعرف على الصوت غير مدعوم في هذا المتصفح');
+  return;
+ }
+
  const rec=new SR();
  rec.lang='ar-EG';
+
  rec.onresult=e=>{
- input.value=e.results[0][0].transcript;
+  input.value=e.results[0][0].transcript;
  };
+
  rec.start();
 }
 
 function imageSelected(el){
- if(el.files.length){
- addMessage('تم اختيار صورة: '+el.files[0].name,'user');
- addMessage('رفع الصور ظاهر في الواجهة، لكن تحليل الصور بالذكاء الاصطناعي لم يتم تفعيله بعد.','bot');
- }
+ if(!el.files.length)return;
+
+ addMessage('تم اختيار الصورة: '+el.files[0].name,'user');
+ addMessage('ميزة تحليل الصور بالذكاء الاصطناعي لم يتم تفعيلها بعد.','bot');
+}
+
+loadChat();
+
+// تسجيل Service Worker
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js')
+   .then(()=>console.log('VENOM AI Offline Ready'))
+   .catch(err=>console.error('SW Error:',err));
+ });
 }
 </script>
+
 </body>
 </html>

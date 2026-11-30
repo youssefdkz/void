@@ -1,0 +1,13 @@
+
+{
+  "name": "VENOM AI",
+  "short_name": "VENOM",
+  "description": "Your personal local AI assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090910",
+  "theme_color": "#090910",
+  "lang": "ar",
+  "icons": []
+}
